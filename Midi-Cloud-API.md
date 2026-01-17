@@ -2,7 +2,7 @@ This midi player is broken up into 2 parts, `midiPlayerClient`, and `midiPlayerC
 # Loading the Cloud Avatar
 Figura doesn't have a built in way for loading avatars with avatars. The easiest way is to render a player head on a world part with a script. I'll save you the hassle and just give you a script you can copy paste, but its not hard to make yourself.
 ```lua
-local midiPlayerCloudID = "STRING REPLACE THIS CHLOE"
+local midiPlayerCloudID = "c0cfded1-a213-47d5-8054-94437f4fb906"
 midiPlayer.avatarID[1],midiPlayer.avatarID[2],midiPlayer.avatarID[3],midiPlayer.avatarID[4] = client.uuidToIntArray(midiPlayerCloudID)
 local midiPlayerHeadItem = world.newItem([=[minecraft:player_head{display:{Name:'{"text":"midiHead"}'},SkullOwner:{Id:[I;]=]..midiPlayer.avatarID[1]..","..midiPlayer.avatarID[2]..","..midiPlayer.avatarID[3]..","..midiPlayer.avatarID[4]..[=[]}}]=])
 local worldPart = models:newPart("midiPLayerHead","WORLD")
@@ -13,7 +13,7 @@ midiPlayerHeadTask:setItem(midiPlayerHeadItem)
 # Creating your Midi Instance
 `midiPlayerCloud` provides isolated instances, to help prevent collisions with multiple `midiPLayerClient`s. To create your own, you must first access `midiPlayerCloud`'s avatar variables. You can do so with:
 ```lua
-local midiAPI = world.avatarVars()["CHLOE, ADD UUID HERE"]
+local midiAPI = world.avatarVars()["c0cfded1-a213-47d5-8054-94437f4fb906"]
 ```
 You may not want to run this in init, as the midi player cloud avatar will not immediately load. Instead, create a tick function and check if `midiAPI` and `midiAPI.newInstance` exist.
 
