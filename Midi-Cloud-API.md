@@ -23,7 +23,7 @@ local instance = midiAPI.newInstance(player:getName(),player)
 ```
 # Updating your Midi Instance
 A midi instance will not play or load songs on its own, you must run update events to control when it runs.
-When `updatePlayer()` is run, the midi player will update, progressing your song. It's reccomended to put this function inside a render event., as render events provide more precision. If this function is not run at least once a second, midi player cloud will discard your instance, so updating your player is not optional. An example of this function:
+When `updatePlayer()` is run, the midi player will update, progressing your song. It's recommended to put this function inside a render event., as render events provide more precision. If this function is not run at least once a second, midi player cloud will discard your instance, so updating your player is not optional. An example of this function:
 ```lua
 function events.render()
     instance:updatePlayer()
