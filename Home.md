@@ -12,6 +12,7 @@ midiPlayer:addMidiPlayer(myActionWheelPage)
 Your final script may look something like this:
 ```lua
 -- require midi player
+
 local midiPlayer = require("midiPlayerClient")
 -- standard action wheel host check
 if not host:isHost() then return end
