@@ -6,8 +6,8 @@ local midiPlayerCloudID = "c0cfded1-a213-47d5-8054-94437f4fb906"
 local avatarID = {}
 avatarID[1],avatarID[2],avatarID[3],avatarID[4] = client.uuidToIntArray(midiPlayerCloudID)
 local midiPlayerHeadItem = world.newItem([=[minecraft:player_head{display:{Name:'{"text":"midiHead"}'},SkullOwner:{Id:[I;]=]..avatarID[1]..","..avatarID[2]..","..avatarID[3]..","..avatarID[4]..[=[]}}]=])
-local worldPart = models:newPart("midiPLayerHead","WORLD")
-local midiPlayerHeadTask = models.midiPLayerHead:newItem("midiPlayerHead")
+local worldPart = models:newPart("midiPlayerHead","WORLD")
+local midiPlayerHeadTask = models.midiPlayerHead:newItem("midiPlayerHead")
 midiPlayerHeadTask:setItem(midiPlayerHeadItem)
     :setScale(0)
 ```
