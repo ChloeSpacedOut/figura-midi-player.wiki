@@ -3,8 +3,9 @@ This midi player is broken up into 2 parts, `midiPlayerClient`, and `midiPlayerC
 Figura doesn't have a built in way for loading avatars with avatars. The easiest way is to render a player head on a world part with a script. I'll save you the hassle and just give you a script you can copy paste, but its not hard to make yourself.
 ```lua
 local midiPlayerCloudID = "c0cfded1-a213-47d5-8054-94437f4fb906"
-midiPlayer.avatarID[1],midiPlayer.avatarID[2],midiPlayer.avatarID[3],midiPlayer.avatarID[4] = client.uuidToIntArray(midiPlayerCloudID)
-local midiPlayerHeadItem = world.newItem([=[minecraft:player_head{display:{Name:'{"text":"midiHead"}'},SkullOwner:{Id:[I;]=]..midiPlayer.avatarID[1]..","..midiPlayer.avatarID[2]..","..midiPlayer.avatarID[3]..","..midiPlayer.avatarID[4]..[=[]}}]=])
+local avatarID = {}
+avatarID[1],avatarID[2],avatarID[3],avatarID[4] = client.uuidToIntArray(midiPlayerCloudID)
+local midiPlayerHeadItem = world.newItem([=[minecraft:player_head{display:{Name:'{"text":"midiHead"}'},SkullOwner:{Id:[I;]=]..avatarID[1]..","..avatarID[2]..","..avatarID[3]..","..avatarID[4]..[=[]}}]=])
 local worldPart = models:newPart("midiPLayerHead","WORLD")
 local midiPlayerHeadTask = models.midiPLayerHead:newItem("midiPlayerHead")
 midiPlayerHeadTask:setItem(midiPlayerHeadItem)
