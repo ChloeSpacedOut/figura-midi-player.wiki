@@ -11,6 +11,8 @@ midiPlayer:addMidiPlayer(myActionWheelPage)
 ```
 Your final script may look something like this:
 ```lua
+-- require midi player
+local midiPlayer = require("midiPlayerClient")
 -- standard action wheel host check
 if not host:isHost() then return end
 
@@ -19,7 +21,6 @@ local mainPage = action_wheel:newPage("mainPage")
 action_wheel:setPage(mainPage)
 
 -- set up midi player
-local midiPlayer = require("midiPlayerClient")
 midiPlayer:addMidiPlayer(mainPage)
 ```
 With this done, you should see the midi player icon in your action wheel!
