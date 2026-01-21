@@ -12,7 +12,7 @@ midiPlayerHeadTask:setItem(midiPlayerHeadItem)
     :setScale(0)
 ```
 # Creating your Midi Instance
-`midiPlayerCloud` provides isolated instances, to help prevent collisions with multiple `midiPLayerClient`s. To create your own, you must first access `midiPlayerCloud`'s avatar variables. You can do so with:
+`midiPlayerCloud` provides isolated instances, to help prevent collisions with multiple `midiPlayerClient`s. To create your own, you must first access `midiPlayerCloud`'s avatar variables. You can do so with:
 ```lua
 local midiAPI = world.avatarVars()["c0cfded1-a213-47d5-8054-94437f4fb906"]
 ```
