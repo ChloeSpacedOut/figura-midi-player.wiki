@@ -48,7 +48,8 @@ How many pings will be reverted every time the Figura cloud rate limit is reache
 Toggles local mode. With localling mode toggled, songs will not be sent to other clients, allowing you to listen to songs faster. With local mode toggled on, using `alt local mode` when selecting a song will instead upload it.
 ### Refresh Files
 Refreshes midi file data, allowing you to add new songs to `figura/data/ChloesMidiPlayer` and use them without reloading your avatar.
-## controls
+## Controls
+### Host Controls
 - `left click`: play / pause song or enter folder
 - `right click`: exit folder
 - `shift` + `right click`: stop current song
@@ -56,3 +57,5 @@ Refreshes midi file data, allowing you to add new songs to `figura/data/ChloesMi
 - `ctrl` + `right click`: clear song
 - `scroll`: navigate songs
 - `alt` + `scroll`: fast navigate songs or settings
+### Non-Host Controls
+While looking at an avatar playing a midi, crouch. A volume bar will appear. By scrolling, you can change volume. You can also change the distance a song can be heard from by attempting to scroll greater than the maximum or minimum of the volume bar.
