@@ -22,19 +22,34 @@ With this done, you can now run `newInstance()` to create a new midi instance. T
 ```lua
 local instance = midiAPI.newInstance(player:getName(),player)
 ```
-# Updating your Midi Instance
-A midi instance will not play or load songs on its own, you must run update events to control when it runs.
-When `updatePlayer()` is run, the midi player will update, progressing your song. It's recommended to put this function inside a render event., as render events provide more precision. If this function is not run at least once a second, midi player cloud will discard your instance, so updating your player is not optional. An example of this function:
+
+# Killing your Midi Instance
+It is very important that your midi instance have a kill condition, otherwise songs may continue to play when isn't expected (e.g. after you disconnect from a world, after you break a skull playing a song, etc). By default, the only condition that will kill a midi instance is attempting to create another instance with the same ID, but you can set up your own conditions with `setShouldKillInstance()`. `setShouldKillInstance()` has 1 field, a function which will be run every frame. The returned value of the function should be a boolean which will determine if the instance will be killed. An instance will be killed if this function returns true. An example of this function:
 ```lua
-function events.render()
-    instance:updatePlayer()
+instance:setShouldKillInstance(function()
+	-- your code here
+	return bool
+end)
+```
+alternatively, you can create the function directly:
+```lua
+instance.shouldKillInstance = function()
+	-- your code here
+	return bool
 end
 ```
-You must also run `updateParser()` to ensure your songs will load. It's recommended to put this function inside a tick event, as they are steady, meaning songs will load at the same speed on all clients. An example of this function:
+Here's an example function of checking if the host entity is still connected to the server, and killing the instance if they disconnect:
 ```lua
-function events.tick()
-    instance:updateParser()
-end
+instance:setShouldKillInstance(function()
+	local avatarOwnerName = avatar:getEntityName()
+	local isHostOffline = true
+	for _,playerName in pairs(client.getTabList().players) do
+		if playerName == avatarOwnerName) then
+			isHostOffline = false
+		end
+	end
+	return isHostOffline
+end)
 ```
 # Creating a Song
 You can simply create a song with `newSong()`. `newSong()` has 2 fields, `name` and `midiData`. `name` is just the name of the song. This should be unique, as it is also the ID. `midiData` is of course the raw midi data of the song as a string. This data can be from any source (data folder, pinged, player head data, stored inside avatar, etc) so there's no specific tutorial on how to get this data. An example of this function:
