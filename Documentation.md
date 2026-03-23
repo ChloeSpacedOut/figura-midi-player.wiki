@@ -196,20 +196,35 @@ Gets the state of if the song should loop.
 ```lua
 local isLooping = song:getLoop()
 ```
-## setPost()
-`<song>:setPost(Function postFunction) → Returns Song`
+## setOnEnd()
+`<song>:setOnEnd(Function onEndFunction) → Returns Song`
 
 Sets a function what will run when a song reaches its end. Function has 1 parameter + self:
 - `Song`: the song that has ended or looped. This is `self`
 - `Loop State`: if the song that has reached its end just looped
 ```lua
-song:setPost(function(song,loopState)
+song:setOnEnd(function(song,loopState)
     -- function here
 end)
 ```
 alternatively, you can make the function yourself:
 ```lua
-function song:post(loopState)
+function song:onEnd(loopState)
+    -- function here
+end
+```
+## setOnLoaded()
+`<song>:setOnLoaded(Function onLoadedFunction) → Returns Song`
+
+Sets a function what will run when a song finishes loading.
+```lua
+song:setOnLoaded(function(song)
+    -- function here
+end)
+```
+alternatively, you can make the function yourself:
+```lua
+function song:onLoaded()
     -- function here
 end
 ```
