@@ -1,4 +1,4 @@
-This midi player is broken up into 2 parts, `midiPlayerClient`, and `midiPlayerCloud`. `midiPlayerClient` is the built in UI, compression, uploading, etc. `midiPlayerCloud` contains the midi parsing (loading) and playing, along with the .. extensive sample library (1.4mb 🥴). This section explains how to make your own `midiPlayerClient` for if you want to use the `midiPlayerCloud` for your own project! If you simply wish to use the midi player, please read the [main wiki page here](https://github.com/ChloeSpacedOut/figura-midi-player/wiki).
+This midi player is broken up into 2 parts, `midiPlayerClient`, and `midiPlayerCloud`. `midiPlayerClient` is the built in UI, compression, uploading, etc. `midiPlayerCloud` contains the midi parsing (loading) and playing, along with the .. extensive sample library (1.4mb 🥴). This section explains how to make your own `midiPlayerClient` for if you want to use the `midiPlayerCloud` for your own project! If you simply wish to use the midi player, please read the [[main wiki page here](https://github.com/ChloeSpacedOut/figura-midi-player/wiki)](https://github.com/ChloeSpacedOut/figura-midi-player/wiki).
 # Loading the Cloud Avatar
 Figura doesn't have a built in way for loading avatars with avatars. The easiest way is to render a player head on a world part with a script. I'll save you the hassle and just give you a script you can copy paste, but its not hard to make yourself.
 ```lua
@@ -18,11 +18,18 @@ local midiAPI = world.avatarVars()["c0cfded1-a213-47d5-8054-94437f4fb906"]
 ```
 You may not want to run this in init, as the midi player cloud avatar will not immediately load. Instead, create a tick function and check if `midiAPI` and `midiAPI.newInstance` exist.
 
-With this done, you can now run `newInstance()` to create a new midi instance. This function has 2 fields, an `instanceID` and `target`. `instanceID` is a unique string ID your instance should use, and the `target` is where your music will play. Target can either be an entity, block task, or simple vec3 coordinate. If you choose an entity, the midi player instance will always play music at its position. An example of this function:
+With this done, you can now run `newInstance()` to create a new midi instance. This function has 3 fields, an `instanceID`, `target` and `avatar`. `instanceID` is a unique string ID your instance should use, and the `target` is where your music will play. Target can either be an entity, block task, or simple vec3 coordinate. If you choose an entity, the midi player instance will always play music at its position.
+
+Finally, `avatar` is an instance of your avatar api. Simply type "avatar". This exists so midi player cloud can securely check your set permission level, and is immediately discarded after this. If either your permission level is not set to MAX, or midi player cloud is not set to MAX on the current client, midi player cloud will refuse to provide an instance and return nil. Make sure to add a check for this scenario.
+
+An example of this function:
 ```lua
 local instance = midiAPI.newInstance(player:getName(),player)
+if not instance then
+	log("instance was not created, aborting code!")
+	return
+end
 ```
-
 # Killing your Midi Instance
 It is very important that your midi instance have a kill condition, otherwise songs may continue to play when isn't expected (e.g. after you disconnect from a world, after you break a skull playing a song, etc). By default, the only condition that will kill a midi instance is attempting to create another instance with the same ID, but you can set up your own conditions with `setShouldKillInstance()`. `setShouldKillInstance()` has 1 field, a function which will be run every frame. The returned value of the function should be a boolean which will determine if the instance will be killed. An instance will be killed if this function returns true. An example of this function:
 ```lua
