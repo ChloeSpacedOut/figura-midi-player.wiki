@@ -40,7 +40,7 @@ end)
 ```
 alternatively, you can create the function directly:
 ```lua
-instance.shouldKillInstance = function()
+function instance.shouldKillInstance()
 	-- your code here
 	return bool
 end
