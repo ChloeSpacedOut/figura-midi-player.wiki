@@ -1,4 +1,4 @@
-This midi player is broken up into 2 parts, `midiPlayerClient`, and `midiPlayerCloud`. `midiPlayerClient` is the built in UI, compression, uploading, etc. `midiPlayerCloud` contains the midi parsing (loading) and playing, along with the .. extensive sample library (1.4mb 🥴). This section explains how to make your own `midiPlayerClient` for if you want to use the `midiPlayerCloud` for your own project! If you simply wish to use the midi player, please read the [[main wiki page here](https://github.com/ChloeSpacedOut/figura-midi-player/wiki)](https://github.com/ChloeSpacedOut/figura-midi-player/wiki).
+This midi player is broken up into 2 parts, `midiPlayerClient`, and `midiPlayerCloud`. `midiPlayerClient` is the built in UI, compression, uploading, etc. `midiPlayerCloud` contains the midi parsing (loading) and playing, along with the .. extensive sample library (1.4mb 🥴). This section explains how to make your own `midiPlayerClient` for if you want to use the `midiPlayerCloud` for your own project! If you simply wish to use the midi player, please read the [[[main wiki page here](https://github.com/ChloeSpacedOut/figura-midi-player/wiki)](https://github.com/ChloeSpacedOut/figura-midi-player/wiki)](https://github.com/ChloeSpacedOut/figura-midi-player/wiki).
 # Loading the Cloud Avatar
 Figura doesn't have a built in way for loading avatars with avatars. The easiest way is to render a player head on a world part with a script. I'll save you the hassle and just give you a script you can copy paste, but its not hard to make yourself.
 ```lua
@@ -45,17 +45,14 @@ function instance.shouldKillInstance()
 	return bool
 end
 ```
-Here's an example function of checking if the host entity is still connected to the server, and killing the instance if they disconnect:
+Here's an example function using `keepAlive()` to detect if the host avatar is no longer running and killing the instance if `shouldKeepAlive` is false:
 ```lua
+function events.tick()
+	instance:keepAlive()
+end
+
 instance:setShouldKillInstance(function()
-	local avatarOwnerName = avatar:getEntityName()
-	local isHostOffline = true
-	for _,playerName in pairs(client.getTabList().players) do
-		if playerName == avatarOwnerName) then
-			isHostOffline = false
-		end
-	end
-	return isHostOffline
+	return not instance.shouldKeepAlive
 end)
 ```
 # Creating a Song
