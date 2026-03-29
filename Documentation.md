@@ -1,8 +1,8 @@
 # MidiPlayer
 ## newInstance()
-`<midiPlayer>.newInstance(String ID, Entity target) → Returns  Instance`
-`<midiPlayer>.newInstance(String ID, BlockTask target) → Returns  Instance`
-`<midiPlayer>.newInstance(String ID, Vec3 target) → Returns  Instance`
+`<midiPlayer>.newInstance(String ID, Entity target, AvatarApi avatar) → Returns  Instance`
+`<midiPlayer>.newInstance(String ID, BlockTask target, AvatarApi avatar) → Returns  Instance`
+`<midiPlayer>.newInstance(String ID, Vec3 target, AvatarApi avatar) → Returns  Instance`
 
 Creates a new instance.
 ```lua
@@ -106,11 +106,19 @@ end)
 ```
 alternatively, you can make the function yourself:
 ```lua
-function instance:setShouldKillInstance()
+function instance:shouldKillInstance()
     -- function here
     return bool
 end
 ```
+## keepAlive()
+`<instance>:keepAlive() → Returns Instance`
+
+An optional function that by default does nothing other than set `instance.shouldKeepAlive` to true. You can use this function alongside checking for `instance.shouldKeepAlive` inside your `shouldKillInstance` to reliably kill your instance if your avatar unloads. For example
+```lua
+instance:keepAlive()
+```
+
 ## midi
 `<instance>.midi → Returns Midi`
 
